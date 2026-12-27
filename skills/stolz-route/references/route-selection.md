@@ -17,8 +17,11 @@ If an adapter does not declare every required capability, use the
 provider-neutral route. It may be less automated, but it must not omit a
 verification step.
 
-For overlap, choose by the requested decision: source provenance belongs to
-context; substituting an earlier result belongs to reuse. A benchmark of a
+Use `verification` for direct evidence of a completed step, including an
+authoritative result carried through a handoff. A successful push already
+answers whether Git accepted that push. Use `reuse` to decide whether a
+cached result can replace a new execution or callers can share work in flight.
+Source provenance belongs to context. A benchmark of a
 quiet-state implementation selects benchmark until a failing transition needs
 diagnosis. Do not load all involved skills just because their subjects appear.
 

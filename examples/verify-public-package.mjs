@@ -29,7 +29,7 @@ async function cli(args, expectedExitCode = 0) {
 
 async function main() {
   const pkg = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.20.0');
+  assert.equal(pkg.version, '0.20.1');
   for (const path of [
     'docs/architecture.md',
     'docs/benchmarking.md',
@@ -82,13 +82,18 @@ async function main() {
 
     const installed = await cli(['install', '--runtime', 'qwen-code', '--destination', destination, '--scope', 'project']);
     assert.equal(installed.format_version, '1.0');
-    assert.equal(installed.install.manifest.package.version, '0.20.0');
+    assert.equal(installed.install.manifest.package.version, '0.20.1');
     for (const path of ['SKILL.md', 'references/handoff-and-continuation.md']) {
       assert.deepEqual(
         await readFile(join(destination, 'stolz-quiet-state', path)),
         await readFile(join(packageRoot, 'skills', 'stolz-quiet-state', path)),
       );
     }
+
+    const router = await readFile(join(destination, 'stolz-route', 'SKILL.md'), 'utf8');
+    const continuation = await readFile(join(destination, 'stolz-quiet-state', 'references', 'handoff-and-continuation.md'), 'utf8');
+    assert.match(router, /same revision, inputs and environment/);
+    assert.match(continuation, /without polling again/);
 
     const unknownEnvironment = await cli(['doctor', '--runtime', 'qwen-code', '--destination', destination]);
     assert.equal(unknownEnvironment.environment.runtime_version_state, 'runtime_version_not_reported');
@@ -153,7 +158,7 @@ async function main() {
     const updated = await cli(['update', '--apply', '--runtime', 'qwen-code', '--destination', destination]);
     assert.equal(updated.applied, true);
     assert.equal(updated.plan.current_package.version, '0.15.0');
-    assert.equal(updated.plan.target_package.version, '0.20.0');
+    assert.equal(updated.plan.target_package.version, '0.20.1');
     assert.match(await readFile(join(destination, updatedRoutePath), 'utf8'), /stolz-guard/);
 
     const installedSkill = join(destination, 'stolz-context', 'SKILL.md');
@@ -184,6 +189,7 @@ async function main() {
         'mcp_bridge_null_and_projection',
         'explicit_evidence_project_rule_roundtrip',
         'clean_install',
+        'verification_and_handoff_instructions_installed',
         'doctor_environment_and_adapter',
         'team_lock_and_drift_exit',
         'v0.15_owned_update',

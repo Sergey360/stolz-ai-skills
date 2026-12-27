@@ -42,8 +42,9 @@ Persist enough information in the original task or durable workspace to resume
 without rediscovery:
 
 - Original objective, remaining work and the next step after completion.
-- Provider, operation id, exact URL or output path, and source revision when
-  relevant. Keep credentials outside the record and scheduled prompt.
+- Provider, operation id, exact URL or output path, source revision and target
+  environment when relevant. Retain the tool result and the checks it covers.
+  Keep credentials outside the record and scheduled prompt.
 - Authoritative success, failure, cancellation and timeout signals. Elapsed
   time or a growing log is not evidence of completion.
 - Status-read method, next check time and cadence when applicable, deadline or
@@ -61,10 +62,14 @@ skill does not create that infrastructure or extend the stable state API.
 
 ## Resume the original task
 
-An event is a hint: reread the exact operation's authoritative status. If it is
-still healthy and unfinished, retain state and remain quiet. A temporary status
-read failure follows the recorded retry policy; it does not authorize repeating
-the external operation.
+Use an authoritative terminal result already supplied for the same operation,
+revision and environment without polling again. For example, a CI response
+confirming a production smoke check covers that check after a restart. A bare
+wake, another agent's summary or a staging result cannot establish that fact.
+If evidence is missing or contradictory, request only the unresolved status
+from the authoritative source. Keep a healthy unfinished operation under its
+existing watcher. On a read error, follow the recorded retry policy without
+repeating the external operation.
 
 On terminal success, stop or pause the watcher, record the terminal identity,
 verify the result against the original objective, then continue the remaining

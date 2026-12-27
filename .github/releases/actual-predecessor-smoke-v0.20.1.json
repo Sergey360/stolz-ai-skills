@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "runtime": "codex",
+  "platform": "win32",
+  "node_version": "v22.22.2",
+  "predecessor_version": "0.20.0",
+  "candidate_version": "0.20.1",
+  "predecessor_sha256": "c41603401b67715726c63b2570638224b60d8c0acc815e52273fd9b1e08fb33d",
+  "candidate_sha256": "e22e18c5df4f5216d5d8441d79214dd0c582d617b5a4298dc0f90aa18fd36df4",
+  "changed_managed_paths": [
+    "skills/stolz-quiet-state/SKILL.md",
+    "skills/stolz-quiet-state/references/handoff-and-continuation.md",
+    "skills/stolz-quiet-state/references/material-transitions.md",
+    "skills/stolz-route/SKILL.md",
+    "skills/stolz-route/references/route-selection.md"
+  ],
+  "scenarios": [
+    "actual_predecessor_install",
+    "interrupted_update_recovery",
+    "update_to_v0201",
+    "verification_and_handoff_instructions_installed",
+    "repeat_update_noop",
+    "local_change_rollback_conflict",
+    "rollback_to_actual_v0200",
+    "foreign_file_preserved"
+  ]
+}

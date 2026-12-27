@@ -207,6 +207,13 @@ Callers identify the concern; this helper does not classify natural language
 or automatically connect a model to tools. It is not another stable package
 export or a persistent-state format change.
 
+For `verification`, the router alone explains how to use direct evidence.
+For example, if a handoff includes a successful push and a passing staging
+job for that commit, carry both results forward. Run the required production
+check when production is ready. If the upload timed out, look up its status
+before resending anything. A cached command result proposed for a new run
+still goes through the full `reuse` checks.
+
 For prompt authoring, the router offers an optional task-brief reference with
 bounded research, scoped local authority, existing authorization and observable
 completion. It is not loaded for ordinary route selection. These instructions

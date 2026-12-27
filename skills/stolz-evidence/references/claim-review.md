@@ -33,7 +33,9 @@ pages do not establish the conclusions of a forty-page report.
 
 Report at the strongest supported stage with a bounded object. Another agent's
 successful check is an attributed report until its supporting evidence is
-accepted. Structural validation, file hashes, green unit tests and deployment
+accepted. Use the original tool result in a handoff for the same revision and
+environment. Request only missing evidence and leave uncovered checks open.
+Structural validation, file hashes, green unit tests and deployment
 are distinct evidence; none alone attests that a source was understood.
 
 ## Correct a false impression

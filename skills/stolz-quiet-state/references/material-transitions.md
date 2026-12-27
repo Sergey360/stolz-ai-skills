@@ -20,5 +20,9 @@
   hide either state.
 - A terminal result identity and every emitted wake identity are durable, so a
   restart or concurrent follower cannot replay their notification.
+- Scope the controller's `operation_id` to one run. Keep it across restarts
+  of that run. Use a distinct id for a new attempt, revision or environment
+  so a previous terminal result cannot suppress new work. Choose a filename-safe
+  id such as `smoke-45d0b32-production-7821` for use across operating systems.
 - The single controller owns retry/cursor updates so parallel watchers cannot
   create competing status stories.

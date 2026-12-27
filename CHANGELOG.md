@@ -3,6 +3,15 @@
 All notable changes to STOLZ A.I. are recorded here. Releases follow the
 repository's immutable-tag policy; unpublished work is not a release.
 
+## [0.20.1] - 2026-12-27
+
+- Fixed conflicting instructions that prompted a second status request after
+  a handoff. A confirmed CI, deploy or smoke result carries over for the same
+  run, revision and environment. A notification alone still needs a status check.
+- Clarified when to skip a second Git lookup, local test run or file comparison.
+  If a response is incomplete, check the missing status before retrying.
+  Required integrity checks and independent acceptance still apply.
+
 ## [0.20.0] - 2026-11-27
 
 - The managed `stolz-route` skill can offer OpenSpec for a project change,

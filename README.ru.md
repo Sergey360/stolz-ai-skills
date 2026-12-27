@@ -80,7 +80,7 @@ STOLZ A.I. содержит пять навыков оптимизации дл�
 основание риска без секретных значений и следующий шаг по исходной задаче.
 Уже выданные пользователем разрешения учитываются.
 
-Пакет v0.20.0 содержит девять навыков. Установка через профиль копирует пять
+Пакет v0.20.1 содержит девять навыков. Установка через профиль копирует пять
 навыков оптимизации. Для guard предусмотрена
 [отдельная установка](docs/installation.md#optional-guard-installation)
 из пакета или исходников. Проверка не заменяет ограничения доступа к инструментам
@@ -128,7 +128,7 @@ cp -R ../stolz-ai/skills/stolz-* .agents/skills/
 приватному репозиторию не нужен.
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.20.0.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.20.1.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```

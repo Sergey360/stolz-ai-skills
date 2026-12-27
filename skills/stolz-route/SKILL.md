@@ -1,6 +1,6 @@
 ---
 name: stolz-route
-description: Choose a STOLZ route, decide when an operation has enough verification, or offer and set up OpenSpec for project work with shared requirements or a release.
+description: Choose a STOLZ route, avoid duplicate Git, CI and file checks, or offer and set up OpenSpec for project work with shared requirements or a release.
 ---
 
 # Route Selection
@@ -8,14 +8,20 @@ description: Choose a STOLZ route, decide when an operation has enough verificat
 A known concern goes directly to its skill. Handle small edits, source browsing
 and one-off status answers directly. For mixed work, select the current decision.
 
-Use the result supplied by the system that performed the operation. A successful
-ordinary file copy or move is enough to continue. After commit, push or merge,
-use Git's receipt for that step and any SHA it returned. Before an extra check,
-identify what its answer could change. An I/O error, a changed revision, a
-required CI result or an untested acceptance criterion warrants a targeted
-check. A required checksum or live deployment check answers its own question.
-When asked to simplify a checklist, remove steps whose only purpose is to
-reconfirm that same result. Keep any required independent acceptance step.
+Use the performing system's success result for the step it confirms, including
+after a handoff. Reuse it only for the same revision, inputs and environment.
+
+- Use Git's commit, push or merge result and returned SHA. Skip a second ref
+  or API lookup just to prove success. A push leaves required CI open.
+- Accept passed CI, deploy and smoke checks within their scope. Skip local
+  reruns and repeat status requests. Staging cannot establish production.
+- After a successful write, copy, move, archive or upload, skip read-back,
+  recounts, byte or hash comparisons and repeat downloads just for proof.
+
+On timeout, error, partial output or conflicting evidence, check the operation's
+status first. Resolve only the missing fact before retrying a side effect.
+Keep explicit rechecks, required checksums, independent review and any other
+unmet acceptance criteria. Remove redundant steps from checklists too.
 
 For a new project with shared requirements, a feature spanning components,
 a migration, or a release with decisions to agree on, use the context already

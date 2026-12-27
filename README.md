@@ -120,7 +120,7 @@ persistent-context abuse, with redacted evidence and a scoped continuation.
 It respects existing user authorization and loads detailed rules only when
 needed. Ordinary source reads do not trigger it.
 
-The v0.20.0 package contains nine skill directories. Managed optimization
+The v0.20.1 package contains nine skill directories. Managed optimization
 profiles still install five skills; install guard separately using
 [the manual instructions](docs/installation.md#optional-guard-installation).
 A review does not enforce tool permissions or guarantee attack detection.
@@ -149,7 +149,7 @@ the setup guides and an executable clean-consumer smoke; no private repository
 is required.
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.20.0.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.20.1.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```

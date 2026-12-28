@@ -6,7 +6,7 @@
   <img src="assets/brand/stolz-readme-light.png" width="820" alt="STOLZ A.I. — een S van gevouwen boekpagina's met een rode bladwijzer">
 </picture>
 
-**Negen gerichte skills voor efficiënt en verifieerbaar werk van programmeeragents.**
+**Tien gerichte skills voor efficiënt en verifieerbaar werk van programmeeragents.**
 *Geen token verspild.*
 
 [English](README.md) · [Русский](README.ru.md) · **Nederlands** · [中文](README.zh.md) · [עברית](README.he.md)
@@ -14,7 +14,7 @@
 [![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
 [![Laatste release](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
-[![9 skills](https://img.shields.io/badge/focused_skills-9-BB7A2A?style=flat-square)](skills)
+[![10 skills](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/licentie-MIT-6F5B4E?style=flat-square)](LICENSE)
 [![Geen token verspild](https://img.shields.io/badge/no_token-wasted-AD3F2E?style=flat-square)](docs/architecture.md)
 
@@ -69,7 +69,7 @@ bevoegdheden en ongewenste blijvende instructies. Het rapport bevat
 geredigeerd bewijs en een vervolgstap binnen de oorspronkelijke opdracht,
 met behoud van eerder gegeven toestemming.
 
-Het v0.20.1-pakket bevat negen skills. Beheerde profielen installeren vijf
+Beheerde profielen installeren vijf
 optimalisatieskills. Gebruik voor guard de
 [afzonderlijke installatie](docs/installation.md#optional-guard-installation)
 vanuit het pakket of de broncode. Een beoordeling vervangt geen toegangscontrole voor
@@ -113,7 +113,7 @@ handleiding en een uitvoerbare clean-consumer-smoke zitten in hetzelfde archief;
 toegang tot de privé-repository is niet nodig.
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.20.1.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```
@@ -208,3 +208,12 @@ meet bronbytes en maakt een index met afzonderlijke definities. De API
 exacte namen, expliciete nulls en volledige MCP-resultaten. Projectie weigert
 fouten en te grote samenvattingen. MCP-instellingen blijven behouden; er is
 geen claim over provider-tokenbesparing. [Installatie](docs/installation.md#optional-mcp-workflow-and-offline-catalog).
+
+## Tekst schrijven en redigeren
+
+De optionele skill [`stolz-anti-slop`](skills/stolz-anti-slop/SKILL.md) helpt vanaf de eerste
+versie van een artikel, handleiding of klantbrief. Bij een beoordeling blijft
+het origineel intact. Eén redacteur leest de tekst zonder de eerdere chat
+en krijgt na de eerste reactie de bronnen voor de tweede beoordeling.
+Als dat niet kan, meldt de auteur dat die de tekst zelf heeft gecontroleerd.
+[Installeer de skill apart vanuit het archief](docs/installation.md#optional-editorial-review).

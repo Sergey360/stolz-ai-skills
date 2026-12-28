@@ -40,7 +40,7 @@ const readmeBrandMarkers = [
   'assets/brand/stolz-readme-dark.png',
   'actions/workflows/ci.yml/badge.svg',
   'shields.io/github/v/release/Sergey360/stolz-ai',
-  'focused_skills-9',
+  'focused_skills-10',
   '](LICENSE)',
   'no_token-wasted',
 ];
@@ -177,8 +177,9 @@ test('npm package contains the approved product files, setup docs, and public sm
   const paths = packed.files.map((entry) => entry.path);
 
   assert.equal(packed.name, 'stolz-ai');
-  assert.equal(packed.version, '0.20.1');
-  assert.equal(packed.entryCount, 215);
+  assert.equal(packed.version, '0.21.0');
+  assert.equal(packed.entryCount, 218);
+  assert.ok(paths.every((path) => !path.startsWith('evaluations/')));
   for (const path of [
     'README.md',
     'README.he.md',
@@ -190,6 +191,9 @@ test('npm package contains the approved product files, setup docs, and public sm
     'CONTRIBUTING.md',
     'skills/stolz-route/SKILL.md',
     'skills/stolz-route/references/openspec.md',
+    'skills/stolz-anti-slop/SKILL.md',
+    'skills/stolz-anti-slop/references/writing.md',
+    'skills/stolz-anti-slop/references/reviewer.md',
     'skills/stolz-benchmark/references/outcome-gates.md',
     'tools/benchmark-v3-cli.mjs',
     'reports/benchmark-v3/real/reads-navigation.json',
@@ -227,10 +231,10 @@ test('npm package contains the approved product files, setup docs, and public sm
     'examples/verify-public-package.mjs',
   ]) assert.ok(paths.includes(path), `${path} must be packed`);
 
-  const expectedInventory = (await readFile('.github/releases/stolz-ai-0.20.1.tgz.inventory.txt', 'utf8'))
+  const expectedInventory = (await readFile('.github/releases/stolz-ai-0.21.0.tgz.inventory.txt', 'utf8'))
     .trim().split(/\r?\n/).map((path) => path.replace(/^package\//, '')).sort();
   assert.deepEqual([...paths].sort(), expectedInventory, 'public source reproduces the private release inventory');
-  for (const skill of ['stolz-benchmark', 'stolz-browser', 'stolz-context', 'stolz-evidence', 'stolz-guard', 'stolz-mcp', 'stolz-quiet-state', 'stolz-reuse', 'stolz-route']) {
+  for (const skill of ['stolz-anti-slop', 'stolz-benchmark', 'stolz-browser', 'stolz-context', 'stolz-evidence', 'stolz-guard', 'stolz-mcp', 'stolz-quiet-state', 'stolz-reuse', 'stolz-route']) {
     const entrypoint = `skills/${skill}/SKILL.md`;
     assert.ok(paths.includes(entrypoint));
     const text = await readFile(entrypoint, 'utf8');
@@ -383,6 +387,34 @@ test('v0.20.1 package reports cover the installed instructions and a real v0.20.
     'rollback_to_actual_v0200', 'foreign_file_preserved']) assert.ok(upgrade.scenarios.includes(scenario));
 });
 
+test('v0.21.0 installs the optional editor separately and preserves both skills through a real upgrade', async () => {
+  const evidence = async (name) => JSON.parse(await readFile(`.github/releases/${name}-v0.21.0.json`, 'utf8'));
+  for (const [platform, expected] of [['windows', 'win32'], ['linux', 'linux']]) {
+    const smoke = await evidence(`public-package-smoke-${platform}`);
+    assert.equal(smoke.status, 'passed');
+    assert.equal(smoke.package_version, '0.21.0');
+    assert.equal(smoke.platform, expected);
+    assert.ok(smoke.scenarios.includes('separate_editorial_installation'));
+  }
+  const upgrade = await evidence('actual-predecessor-smoke');
+  assert.equal(upgrade.status, 'passed');
+  assert.equal(upgrade.predecessor_version, '0.20.1');
+  assert.equal(upgrade.candidate_version, '0.21.0');
+  assert.deepEqual(upgrade.changed_managed_paths, [
+    'skills/stolz-route/SKILL.md',
+    'skills/stolz-route/references/route-selection.md',
+  ]);
+  for (const version of ['predecessor', 'candidate']) {
+    const file = `stolz-ai-${upgrade[version + '_version']}.tgz`;
+    const sha = await readFile(`.github/releases/${file}.sha256`, 'utf8');
+    assert.equal(sha.trim().split(/\s+/)[0], upgrade[version + '_sha256']);
+  }
+  for (const scenario of ['interrupted_update_recovery', 'repeat_update_noop', 'local_change_rollback_conflict',
+    'rollback_to_actual_v0201', 'personal_namesake_preserved', 'optional_skill_preserved']) {
+    assert.ok(upgrade.scenarios.includes(scenario), scenario);
+  }
+});
+
 test('GitHub CI runs full public checks with read-only permissions', async () => {
   const workflow = await readFile('.github/workflows/ci.yml', 'utf8');
   assert.match(workflow, /permissions:\s*\n\s*contents: read/);
@@ -394,6 +426,6 @@ test('GitHub CI runs full public checks with read-only permissions', async () =>
   assert.match(workflow, /--verify-report reports\/benchmark-v3\/real\/v014-astra-medium-multi-step-state-transition\.json --check/);
   assert.match(workflow, /npm run smoke:public-package/);
   assert.match(workflow, /npm pack --dry-run --json --ignore-scripts/);
-  assert.match(workflow, /sha256sum --check \.github\/releases\/stolz-ai-0\.20\.1\.tgz\.sha256/);
+  assert.match(workflow, /sha256sum --check \.github\/releases\/stolz-ai-0\.21\.0\.tgz\.sha256/);
   assert.doesNotMatch(workflow, /npm run build/);
 });

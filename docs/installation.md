@@ -10,17 +10,21 @@ Install all STOLZ A.I. skills and their reference files for yourself from https:
 
 After installation, open a new agent session.
 
+For writing and audits from the first draft, see
+[optional editorial review](#optional-editorial-review).
+
 ## Manual installation and team setup
 
 
-STOLZ A.I. v0.20.1 packages five optimization skills and optional
-`stolz-guard`, `stolz-evidence`, `stolz-browser` and `stolz-mcp`. Installing
-it makes the skills available to an agent runtime; it does not start a service,
+STOLZ A.I. v0.21.0 packages five optimization skills and five optional skills.
+The optional skills are `stolz-guard`, `stolz-evidence`, `stolz-browser`,
+`stolz-mcp` and `stolz-anti-slop`. Installation makes the skills available
+to an agent runtime. It does not start a service,
 instrument a provider, or install the private context-state and verified-reuse
 implementations used to develop the project. Those boundaries are described in
 [Architecture and exact capability matrix](architecture.md).
 
-Version 0.20.1 includes OpenSpec adoption in the managed `stolz-route`
+Version 0.21.0 includes OpenSpec adoption in the managed `stolz-route`
 skill. Keep its `references/` directory when copying it manually. Installing
 STOLZ makes the offer available. Accepting it for a named project is what
 initiates CLI installation and repository setup.
@@ -59,16 +63,16 @@ published release, download the archive and its `.sha256` file and verify
 the published checksum. Use the filename for the version you selected.
 
 ```bash
-tar -xzf stolz-ai-0.20.1.tgz
+tar -xzf stolz-ai-0.21.0.tgz
 cd package
 node -p "require('./package.json').version"
 
 # From a consumer project, using the downloaded archive rather than a registry:
-npm install --save-dev /absolute/downloads/stolz-ai-0.20.1.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
 npx --no-install stolz-profile resolve --runtime codex
 ```
 
-The version command must print `0.20.1`. The release inventory and checksum prove
+The version command must print `0.21.0`. The release inventory and checksum prove
 the bytes that were published; they do not prove runtime compatibility or
 token savings.
 
@@ -146,13 +150,58 @@ test -f /absolute/path/to/skills/stolz-context/SKILL.md
 test -d /absolute/path/to/skills/stolz-context/references
 ```
 
-The five installable skills are `stolz-route`, `stolz-context`, `stolz-reuse`,
+The five managed skills are `stolz-route`, `stolz-context`, `stolz-reuse`,
 `stolz-quiet-state`, and `stolz-benchmark`. Copying a `SKILL.md` without its
 routed references is incomplete.
 
+## Optional editorial review
+
+Version 0.21.0 adds [`stolz-anti-slop`](../skills/stolz-anti-slop/SKILL.md).
+From the extracted package or a reviewed checkout, copy the complete
+`skills/stolz-anti-slop` directory to a **new**
+destination in the consumer project. Keep the name and both references.
+
+| Client | Project destination | Optional project instructions |
+| --- | --- | --- |
+| Codex | `.agents/skills/stolz-anti-slop/` | `AGENTS.md` |
+| Claude Code | `.claude/skills/stolz-anti-slop/` | `CLAUDE.md` |
+| Qwen Code | `.qwen/skills/stolz-anti-slop/` | `QWEN.md` |
+
+Leave personal skills and user settings in place. The managed profile still
+owns five skills. Update or remove this additional folder separately. Start
+a fresh session and check which skill the client actually loads.
+
+Try a normal request such as “Write a help page about library renewals.
+Members can renew each book once for 14 days. A hold prevents renewal.”
+For an explicit audit in Codex, try
+`$stolz-anti-slop Проверь памятку для гостей. Дай только замечания.`
+Include the original and the supporting facts in the same request. In a
+project session of Claude Code or Qwen Code, use `/stolz-anti-slop` followed
+by your request. Check that project skills are enabled. Claude Code's
+`--bare` mode can leave the command unavailable.
+
+Clients may skip automatic selection. If your project wants an explicit
+default, incorporate this small rule once in its project instructions.
+Copying the skill alone changes no instruction file.
+
+```text
+For reader-facing prose, use the installed stolz-anti-slop skill before
+drafting, rewriting or auditing public or customer copy. Keep audit originals
+intact. Limit narrow corrections to the requested change. Skip routine chat,
+code and internal instructions. Share one review per draft. Only an editor
+assigned by the author follows the editor brief and never delegates.
+```
+
+For connected prose, look for a fresh editor's first response, a subsequent
+message with the evidence to that same editor, and a second response before
+delivery. One answer with two headings is a single answer. If the host cannot
+isolate or resume an editor, or delegation lacks permission, expect a separate
+self-check disclosure. Installation grants no permission to share material.
+[Review boundaries](architecture.md#editorial-review)
+
 ## Optional guard installation
 
-From the extracted v0.20.1 package or a reviewed source checkout, copy
+From the extracted v0.21.0 package or a reviewed source checkout, copy
 that complete directory into the skill directory configured for your runtime.
 For a project using Codex, run from the consumer project's directory:
 
@@ -193,7 +242,7 @@ are copied with the skill. A full package also includes the optional
 [Codex waiting guide](../adapters/codex/async-wait.md). The host supplies the
 tools for waiting, scheduling, and wake delivery.
 
-## Lifecycle commands in v0.20.1
+## Lifecycle commands in v0.21.0
 
 Every managed installation writes `install-manifest.json`. Version 4 records
 the package version, selected runtime and scope (`project` or `user`), and the
@@ -270,7 +319,7 @@ A model identifier is never compatibility evidence.
   stale. It must enter `recheck_required` and receive fresh exact-tuple evidence
   before it can be certified again.
 - An unknown runtime or version may still use the five provider-neutral skills
-if its host can load them, but v0.20.1 makes no runtime-certification promise
+if its host can load them, but v0.21.0 makes no runtime-certification promise
   for that environment.
 - A missing or insufficient capability requires the normal verified route. It
   never permits a weaker outcome or skipped check.
@@ -280,7 +329,7 @@ describing any measured result.
 
 ## Optional local Codex state
 
-Version 0.20.1 retains one explicit Node API for a local Codex workspace. It is
+Version 0.21.0 retains one explicit Node API for a local Codex workspace. It is
 not installed into a skill directory, does not alter profile lifecycle files,
 and does not begin polling. Call it only where the application owns the
 workspace and can provide complete input identities and verification records.

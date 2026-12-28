@@ -8,6 +8,10 @@ description: Choose a STOLZ route, avoid duplicate Git, CI and file checks, or o
 A known concern goes directly to its skill. Handle small edits, source browsing
 and one-off status answers directly. For mixed work, select the current decision.
 
+Writing, revising or auditing public or customer-facing prose selects optional
+`stolz-anti-slop` before drafting. Limit it to reader-facing sections. A typo
+fix, code change, task update or internal runbook needs no style review.
+
 Use the performing system's success result for the step it confirms, including
 after a handoff. Reuse it only for the same revision, inputs and environment.
 

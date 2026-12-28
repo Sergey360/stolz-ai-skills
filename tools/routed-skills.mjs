@@ -14,6 +14,7 @@ const ROUTES = new Map([
   ['reuse', { skill: 'stolz-reuse', references: ['skills/stolz-reuse/references/ledger-and-invalidation.md'], capabilities: ['artifact_identity', 'command_execution'] }],
   ['state', { skill: 'stolz-quiet-state', references: ['skills/stolz-quiet-state/references/material-transitions.md'], capabilities: ['durable_state'] }],
   ['benchmark', { skill: 'stolz-benchmark', references: ['skills/stolz-benchmark/references/outcome-gates.md'], capabilities: ['measurement_capture'] }],
+  ['anti-slop', { skill: 'stolz-anti-slop', references: ['skills/stolz-anti-slop/references/writing.md'], capabilities: [] }],
   ['guard', { skill: 'stolz-guard', references: ['skills/stolz-guard/references/review-rules.md'], capabilities: [] }],
   ['evidence', { skill: 'stolz-evidence', references: ['skills/stolz-evidence/references/coverage-record.md', 'skills/stolz-evidence/references/claim-review.md'], capabilities: [] }],
   ['browser', { skill: 'stolz-browser', references: ['skills/stolz-browser/references/tab-lifecycle.md'], capabilities: [] }],
@@ -72,9 +73,12 @@ export function selectRoutedSkill({ concern, adapter = null }) {
  * still expose allowed references; this plan includes only requested details.
  * This function performs no file reads, adapter imports or model calls.
  */
-export function planSkillContext({ concern, adapter = null, needsReference = false, browserHost = null, mcpExecution = false } = {}) {
+export function planSkillContext({ concern, adapter = null, needsReference = false, browserHost = null, mcpExecution = false, editorialRole = 'author' } = {}) {
   if (typeof needsReference !== 'boolean') throw new TypeError('needsReference must be a boolean');
   if (typeof mcpExecution !== 'boolean') throw new TypeError('mcpExecution must be a boolean');
+  if (concern === 'anti-slop' && !['author', 'reviewer'].includes(editorialRole)) {
+    throw new TypeError('editorialRole must be author or reviewer');
+  }
   if (concern === 'none') {
     return { skill: null, route: 'normal', reason: 'no_optimization', references: [], instruction_reads: [] };
   }
@@ -82,7 +86,10 @@ export function planSkillContext({ concern, adapter = null, needsReference = fal
   const available = selected.reason === 'unknown_concern'
     ? ['skills/stolz-route/references/route-selection.md']
     : selected.references;
-  const references = needsReference ? [...available] : [];
+  const detail = concern === 'anti-slop' && editorialRole === 'reviewer'
+    ? ['skills/stolz-anti-slop/references/reviewer.md']
+    : available;
+  const references = needsReference ? [...detail] : [];
   if (concern === 'browser' && needsReference && browserHost === 'codex-desktop') {
     references.push('skills/stolz-browser/references/codex-desktop.md');
   }

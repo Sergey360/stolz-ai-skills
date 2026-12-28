@@ -3,6 +3,14 @@
 All notable changes to STOLZ A.I. are recorded here. Releases follow the
 repository's immutable-tag policy; unpublished work is not a release.
 
+## [0.21.0] - 2026-12-28
+
+- Add optional `stolz-anti-slop` for reader-facing writing, scoped edits and
+  original-preserving audits. Author and editor instructions load separately.
+  The five managed skills stay unchanged in number.
+- Document one independent editor's two replies, the self-check fallback and
+  project-level discovery for Codex, Claude Code and Qwen Code.
+
 ## [0.20.1] - 2026-12-27
 
 - Fixed conflicting instructions that prompted a second status request after

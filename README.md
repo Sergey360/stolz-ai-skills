@@ -14,7 +14,7 @@
 [![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
-[![9 skills](https://img.shields.io/badge/focused_skills-9-BB7A2A?style=flat-square)](skills)
+[![10 skills](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/license-MIT-6F5B4E?style=flat-square)](LICENSE)
 [![No token wasted](https://img.shields.io/badge/no_token-wasted-AD3F2E?style=flat-square)](docs/architecture.md)
 
@@ -44,8 +44,8 @@ outside the model.
 It does not make a model think less. It helps it waste less—without replacing
 correctness, verification, or reliability with a cheaper shortcut.
 
-The package contains five optimization skills, optional instruction-security, source-analysis
-and browser-workflow skills, profiles, lazy adapters, evidence
+This checkout contains five optimization skills, optional instruction-security,
+source-analysis, browser, MCP and editorial skills, profiles, lazy adapters, evidence
 records, and one opt-in local Codex state entry point. Installing skills does
 not start a daemon, shared cache, durable state store, or automatic polling
 controller. Local state exists only after an application explicitly opens it.
@@ -58,7 +58,7 @@ character's initials and artificial intelligence.
 
 ## What stays under control
 
-- **Nine focused skills.** Guard, evidence, browser and MCP are installed separately.
+- **Ten focused skills.** Install guard, evidence, browser, MCP and editorial review separately.
 - **Verified reuse.** Reuse requires matching, fresh identities and prior
   verification.
 - **Safe fallbacks.** A missing capability never weakens the required outcome
@@ -71,8 +71,8 @@ character's initials and artificial intelligence.
   <img src="assets/route-flow.svg" width="360" alt="A task is routed through one focused concern, verified, and delivered as a reliable outcome.">
 </picture>
 
-Choose a known concern directly: context, reuse, quiet state, benchmarking,
-instruction-security review, or source-based analysis.
+Choose a known concern directly, including context, reuse, quiet state,
+benchmarking, instruction security, source analysis or editorial review.
 `stolz-route` helps when that choice is unclear. Ordinary coding needs no STOLZ
 route. Each selected skill loads its detailed rules only when needed and keeps
 the required verification before the outcome.
@@ -120,10 +120,18 @@ persistent-context abuse, with redacted evidence and a scoped continuation.
 It respects existing user authorization and loads detailed rules only when
 needed. Ordinary source reads do not trigger it.
 
-The v0.20.1 package contains nine skill directories. Managed optimization
-profiles still install five skills; install guard separately using
+Managed optimization profiles install five skills. Install guard separately using
 [the manual instructions](docs/installation.md#optional-guard-installation).
 A review does not enforce tool permissions or guarantee attack detection.
+
+## Writing and reviewing reader-facing copy
+
+Optional [`stolz-anti-slop`](skills/stolz-anti-slop/SKILL.md) applies from
+the first draft of a help page, lesson or customer message. It preserves
+the original in an audit and keeps a narrow edit local. For connected prose,
+one editor reads the draft in a fresh context, then compares it with the
+facts after replying. If the host cannot provide both steps, the author
+reports a self-check. [Install this skill separately](docs/installation.md#optional-editorial-review).
 
 ## Quick start
 
@@ -149,7 +157,7 @@ the setup guides and an executable clean-consumer smoke; no private repository
 is required.
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.20.1.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```

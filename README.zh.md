@@ -6,7 +6,7 @@
   <img src="assets/brand/stolz-readme-light.png" width="820" alt="STOLZ A.I. — 由折叠书页组成的 S 与红色书签">
 </picture>
 
-**九项专注技能，让编程智能体高效工作并保持可验证性。**
+**十项专注技能，让编程智能体高效工作并保持可验证性。**
 *不浪费任何一个 token。*
 
 [English](README.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · **中文** · [עברית](README.he.md)
@@ -14,7 +14,7 @@
 [![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
 [![最新版本](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
-[![9 skills](https://img.shields.io/badge/focused_skills-9-BB7A2A?style=flat-square)](skills)
+[![10 skills](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/license-MIT-6F5B4E?style=flat-square)](LICENSE)
 [![No token wasted](https://img.shields.io/badge/no_token-wasted-AD3F2E?style=flat-square)](docs/architecture.md)
 
@@ -64,7 +64,7 @@ v0.16.0 新增 [`stolz-guard`](skills/stolz-guard/SKILL.md)，用于按要求审
 敏感数据泄露、越权操作和持久化恶意指令，并提供隐去敏感值的证据及原任务
 范围内的后续步骤，同时尊重用户已经授予的权限。
 
-v0.20.1 包含九项技能，托管配置仍安装五项优化技能。请从安装包或源代码
+托管配置安装五项优化技能。请从安装包或源代码
 [单独安装](docs/installation.md#optional-guard-installation)。审查不能替代
 工具访问控制，也不能保证发现所有攻击。
 
@@ -103,7 +103,7 @@ v0.13 公共归档还包含 `stolz-profile` CLI：它可以生成可审查的团
 全新消费者冒烟测试位于同一归档中，无需访问私有仓库。
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.20.1.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```
@@ -184,3 +184,10 @@ Evidence 区分实际阅读范围、有依据的结论和未完成的要求，�
 离线 CLI 按字节测量源数据，并生成索引与独立工具定义。`stolz-ai/mcp-code` 使用现有授权客户端，
 保留工具原名、显式 null 和完整 MCP 响应。结果投影拒绝工具错误与超限摘要。
 不更改 MCP 设置，也不作提供商 token 节省声明。[安装](docs/installation.md#optional-mcp-workflow-and-offline-catalog)。
+
+## 撰写与审校面向读者的文本
+
+可选技能 [`stolz-anti-slop`](skills/stolz-anti-slop/SKILL.md) 从初稿开始协助撰写文章、用户指南和客户邮件。
+仅要求审校时，保留原文并给出意见。一名独立编辑先在没有对话历史的情况下阅读初稿，
+首次回复后再接收资料，核对事实并给出第二次回复。若无法完成这两步，作者会说明已自行检查。
+请[从发行包中单独安装](docs/installation.md#optional-editorial-review)。

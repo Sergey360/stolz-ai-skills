@@ -159,3 +159,10 @@ Evidence 区分实际阅读范围、有依据的结论和未完成的要求，�
 顺序执行生命周期操作和恢复决策的指导。它保留用户选择的浏览器及必要的界面检查。
 普通网页搜索不需要此技能。初始适用范围为 Codex Desktop；尚无防止崩溃或节省
 令牌的证据。请按[单独安装说明](installation.md#optional-browser-installation)复制完整的技能目录。
+
+## 撰写与审校面向读者的文本
+
+可选技能 [`stolz-anti-slop`](../skills/stolz-anti-slop/SKILL.md) 从初稿开始协助撰写文章、用户指南和客户邮件。
+仅要求审校时，保留原文并给出意见。一名独立编辑先在没有对话历史的情况下阅读初稿，
+首次回复后再接收资料，核对事实并给出第二次回复。若无法完成这两步，作者会说明已自行检查。
+请[从发行包中单独安装](installation.md#optional-editorial-review)。

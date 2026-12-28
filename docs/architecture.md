@@ -1,7 +1,7 @@
 # Architecture and exact capability matrix
 
-STOLZ A.I. v0.20.0 exposes five optimization skills, optional `stolz-guard`,
-`stolz-evidence`, `stolz-browser` and `stolz-mcp`, a
+This STOLZ A.I. checkout exposes five optimization skills, optional `stolz-guard`,
+`stolz-evidence`, `stolz-browser`, `stolz-mcp` and `stolz-anti-slop`, a
 profile resolver and installer, runtime profiles and lazy adapters, sanitized
 evidence records, and the explicit `codex-local-state` entry point. It uses
 one runtime dependency (`ajv`) only to validate the versioned local contracts.
@@ -87,6 +87,30 @@ or storage exhaustion is a miss or unavailable result with
 
 The package documents the stable API only; its internal implementations,
 helper paths, and on-disk records are not compatibility promises.
+
+## Editorial review
+
+The caller selects `concern: 'anti-slop'` for writing, revising or auditing
+public or client prose. The three lazy resolvers select the same instructions
+without loading an adapter. They perform no prompt classification, delegation
+or file edits. Native skill discovery and permissions belong to the host.
+The [optional installation](installation.md#optional-editorial-review) is
+independent of managed profile ownership and runtime certification.
+
+`planSkillContext` returns the root alone by default. With
+`needsReference: true`, the author gets [writing guidance](../skills/stolz-anti-slop/references/writing.md)
+before drafting. Set `editorialRole: 'reviewer'` for the separate
+[editor brief](../skills/stolz-anti-slop/references/reviewer.md). A role
+selects instructions only. It cannot create an isolated context.
+
+One author coordinates one editor per draft. A valid review needs an
+authorized clean start, a reader's response before source disclosure, and a
+comparison from the same editor after disclosure. Inspect the host's separate
+completed turns and their content. Two sends, status notices, a repeated turn
+or an author's report alone cannot establish that sequence. If it breaks,
+identify any partial reading and the subsequent self-check. Missing sources
+limit factual conclusions even with two replies. An independent acceptance
+requirement stays pending until met.
 
 ## Optional browser workflow
 

@@ -6,7 +6,7 @@
   <img src="assets/brand/stolz-readme-light.png" width="820" alt="STOLZ A.I. — буква S из сложенных книжных страниц с красной закладкой">
 </picture>
 
-**Девять навыков для работы с ИИ-агентами.**
+**Десять навыков для работы с ИИ-агентами.**
 *Ни одного лишнего токена.*
 
 [English](README.md) · **Русский** · [Nederlands](README.nl.md) · [中文](README.zh.md) · [עברית](README.he.md)
@@ -14,7 +14,7 @@
 [![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
 [![Последний релиз](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
-[![9 навыков](https://img.shields.io/badge/focused_skills-9-BB7A2A?style=flat-square)](skills)
+[![10 навыков](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/license-MIT-6F5B4E?style=flat-square)](LICENSE)
 [![Ни одного токена впустую](https://img.shields.io/badge/no_token-wasted-AD3F2E?style=flat-square)](docs/architecture.md)
 
@@ -80,8 +80,8 @@ STOLZ A.I. содержит пять навыков оптимизации дл�
 основание риска без секретных значений и следующий шаг по исходной задаче.
 Уже выданные пользователем разрешения учитываются.
 
-Пакет v0.20.1 содержит девять навыков. Установка через профиль копирует пять
-навыков оптимизации. Для guard предусмотрена
+Профиль устанавливает пять основных навыков. Остальные можно добавить
+по отдельности. Для guard предусмотрена
 [отдельная установка](docs/installation.md#optional-guard-installation)
 из пакета или исходников. Проверка не заменяет ограничения доступа к инструментам
 и не гарантирует обнаружение всех атак.
@@ -128,7 +128,7 @@ cp -R ../stolz-ai/skills/stolz-* .agents/skills/
 приватному репозиторию не нужен.
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.20.1.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```
@@ -220,3 +220,20 @@ MCP. Локальный CLI `stolz-mcp` измеряет объём исходн
 и полный ответ MCP. При сокращении результатов ошибки и превышение лимита
 не превращаются в успешный ответ. Настройки MCP не меняются; экономия токенов
 провайдера не заявляется. [Установка](docs/installation.md#optional-mcp-workflow-and-offline-catalog).
+
+## Редактура текстов для читателей
+
+В выпуск 0.21.0 входит навык [`stolz-anti-slop`](skills/stolz-anti-slop/SKILL.md).
+Он помогает составить письмо клиенту, написать справку или проверить статью.
+Правила действуют с первой фразы. При аудите агент даёт замечания и сохраняет
+исходник. Если вы попросите исправить одну опечатку, он изменит только это слово.
+
+При проверке связного текста или полной редактуре агент передаёт черновик
+отдельному редактору без истории переписки. После первого ответа тот же
+редактор получает исходные данные для сверки. Если провести такую проверку
+нельзя, агент сообщает, что проверил текст сам.
+
+[Установите навык отдельно из архива](docs/installation.md#optional-editorial-review).
+
+Пример запроса в Codex — «`$stolz-anti-slop` Проверь памятку для гостей.
+Дай только замечания».

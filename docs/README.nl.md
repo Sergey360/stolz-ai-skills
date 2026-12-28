@@ -182,3 +182,12 @@ De gekozen browser en noodzakelijke UI-controles blijven behouden. Gewoon
 zoeken op het web vereist deze skill niet. De eerste scope is Codex Desktop;
 crashpreventie en tokenbesparing zijn niet aangetoond. Installeer de volledige
 map met [de aparte instructies](installation.md#optional-browser-installation).
+
+## Tekst schrijven en redigeren
+
+De optionele skill [`stolz-anti-slop`](../skills/stolz-anti-slop/SKILL.md) helpt vanaf de eerste
+versie van een artikel, handleiding of klantbrief. Bij een beoordeling blijft
+het origineel intact. Eén redacteur leest de tekst zonder de eerdere chat
+en krijgt na de eerste reactie de bronnen voor de tweede beoordeling.
+Als dat niet kan, meldt de auteur dat die de tekst zelf heeft gecontroleerd.
+[Installeer de skill apart vanuit het archief](installation.md#optional-editorial-review).

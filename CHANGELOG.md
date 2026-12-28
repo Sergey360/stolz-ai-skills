@@ -465,7 +465,7 @@ benchmark-v3 CLI smoke and is retained as non-public failure evidence. Use
 ## [0.3.4] - public GitHub distribution
 
 This distribution-only patch selects
-[`Sergey360/stolz-ai`](https://github.com/Sergey360/stolz-ai) as the public
+[`Sergey360/stolz-ai-skills`](https://github.com/Sergey360/stolz-ai-skills) as the public
 repository, updates package metadata and installation links, adds read-only
 GitHub Actions validation, and records the public-release procedure. It does
 not change skills, adapters, profiles, schemas, provider overlays, benchmarks,

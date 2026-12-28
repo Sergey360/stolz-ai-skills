@@ -56,7 +56,7 @@ records preserve the individual reports for
 [build/check](../reports/benchmark-v3/real/build-check-invalidation.json), and
 [quiet/wait](../reports/benchmark-v3/real/quiet-wait-transition.json); their
 aggregate public claims remain withheld. The immutable publication is the
-[v0.4.1 release](https://github.com/Sergey360/stolz-ai/releases/tag/v0.4.1).
+[v0.4.1 release](https://github.com/Sergey360/stolz-ai-skills/releases/tag/v0.4.1).
 
 The v0.7 release added exact-version C2 records and exercised four installed
 local Codex executions with equal output hashes. Those checks demonstrate

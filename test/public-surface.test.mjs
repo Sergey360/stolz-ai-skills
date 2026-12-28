@@ -39,7 +39,7 @@ const readmeBrandMarkers = [
   'assets/brand/stolz-readme-light.png',
   'assets/brand/stolz-readme-dark.png',
   'actions/workflows/ci.yml/badge.svg',
-  'shields.io/github/v/release/Sergey360/stolz-ai',
+  'shields.io/github/v/release/Sergey360/stolz-ai-skills',
   'focused_skills-10',
   '](LICENSE)',
   'no_token-wasted',
@@ -82,6 +82,7 @@ test('root READMEs preserve the branded multilingual GitHub presentation', async
     for (const marker of readmeBrandMarkers) {
       assert.ok(text.includes(marker), `${document} is missing ${marker}`);
     }
+    assert.doesNotMatch(text, /github\.com\/Sergey360\/stolz-ai(?:\.git|[/?#)"'\s]|$)/i);
 
     const languageLinks = new Set(text.match(/README(?:\.(?:ru|nl|zh|he))?\.md/g) ?? []);
     assert.ok(languageLinks.size >= 4, `${document} is missing multilingual navigation`);

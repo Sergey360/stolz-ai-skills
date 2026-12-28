@@ -5,7 +5,7 @@
 Paste this one-line request into Codex or Claude Code on Windows, macOS, or Linux:
 
 ```text
-Install all STOLZ A.I. skills and their reference files for yourself from https://github.com/Sergey360/stolz-ai/releases/latest. Verify the archive's SHA-256, use your user-level skills directory, preserve existing skills, and verify the installation.
+Install all STOLZ A.I. skills and their reference files for yourself from https://github.com/Sergey360/stolz-ai-skills/releases/latest. Verify the archive's SHA-256, use your user-level skills directory, preserve existing skills, and verify the installation.
 ```
 
 After installation, open a new agent session.

@@ -13,8 +13,8 @@
     <a href="README.he.md">עברית</a>
   </p>
   <p>
-    <a href="https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml"><img src="https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg" alt="CI 状态"></a>
-    <a href="https://github.com/Sergey360/stolz-ai/releases/latest"><img src="https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=2F7656" alt="最新发布版"></a>
+    <a href="https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml"><img src="https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml/badge.svg" alt="CI 状态"></a>
+    <a href="https://github.com/Sergey360/stolz-ai-skills/releases/latest"><img src="https://img.shields.io/github/v/release/Sergey360/stolz-ai-skills?display_name=tag&color=2F7656" alt="最新发布版"></a>
     <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2F7656.svg" alt="MIT 许可证"></a>
   </p>
 </div>
@@ -74,8 +74,8 @@ STOLZ A.I. 是一组专注于上下文与工具使用纪律的技能。它帮助
 的技能目录。
 
 ```bash
-git clone https://github.com/Sergey360/stolz-ai.git
-cd stolz-ai
+git clone https://github.com/Sergey360/stolz-ai-skills.git
+cd stolz-ai-skills
 npm ci
 npm test
 

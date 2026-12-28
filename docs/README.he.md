@@ -13,8 +13,8 @@
     <a href="README.he.md">עברית</a>
   </p>
   <p>
-    <a href="https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml"><img src="https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg" alt="מצב CI"></a>
-    <a href="https://github.com/Sergey360/stolz-ai/releases/latest"><img src="https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=2F7656" alt="המהדורה האחרונה"></a>
+    <a href="https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml"><img src="https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml/badge.svg" alt="מצב CI"></a>
+    <a href="https://github.com/Sergey360/stolz-ai-skills/releases/latest"><img src="https://img.shields.io/github/v/release/Sergey360/stolz-ai-skills?display_name=tag&color=2F7656" alt="המהדורה האחרונה"></a>
     <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-2F7656.svg" alt="רישיון MIT"></a>
   </p>
 </div>
@@ -75,8 +75,8 @@ fallback בטוח.
 לספריית ה-Skills של סביבת הסוכן.
 
 ```bash
-git clone https://github.com/Sergey360/stolz-ai.git
-cd stolz-ai
+git clone https://github.com/Sergey360/stolz-ai-skills.git
+cd stolz-ai-skills
 npm ci
 npm test
 

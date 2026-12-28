@@ -11,8 +11,8 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [中文](README.zh.md) · **עברית**
 
-[![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
-[![הגרסה האחרונה](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
+[![CI](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml)
+[![הגרסה האחרונה](https://img.shields.io/github/v/release/Sergey360/stolz-ai-skills?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai-skills/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
 [![10 skills](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/license-MIT-6F5B4E?style=flat-square)](LICENSE)
@@ -25,7 +25,7 @@
 הדביקו את הבקשה ב־Codex או ב־Claude Code ב־Windows, ב־macOS או ב־Linux:
 
 ```text
-התקן לעצמך את כל המיומנויות של STOLZ A.I. ואת קובצי הייחוס שלהן מתוך https://github.com/Sergey360/stolz-ai/releases/latest. אמת את SHA-256 של הארכיון, השתמש בתיקיית המיומנויות האישית, שמור על המיומנויות הקיימות ובדוק את ההתקנה.
+התקן לעצמך את כל המיומנויות של STOLZ A.I. ואת קובצי הייחוס שלהן מתוך https://github.com/Sergey360/stolz-ai-skills/releases/latest. אמת את SHA-256 של הארכיון, השתמש בתיקיית המיומנויות האישית, שמור על המיומנויות הקיימות ובדוק את ההתקנה.
 ```
 
 לאחר ההתקנה פתחו סשן סוכן חדש. [התקנה ידנית והגדרת צוות](docs/installation.md).
@@ -92,11 +92,11 @@ STOLZ A.I. כולל חמש מיומנויות אופטימיזציה עבור Co
 Codex מגלה מיומנויות repository בתוך `.agents/skills`. מתיקיית הפרויקט שלכם:
 
 ```bash
-git clone https://github.com/Sergey360/stolz-ai.git ../stolz-ai
-npm --prefix ../stolz-ai ci
-npm --prefix ../stolz-ai test
+git clone https://github.com/Sergey360/stolz-ai-skills.git ../stolz-ai-skills
+npm --prefix ../stolz-ai-skills ci
+npm --prefix ../stolz-ai-skills test
 mkdir -p .agents/skills
-cp -R ../stolz-ai/skills/stolz-* .agents/skills/
+cp -R ../stolz-ai-skills/skills/stolz-* .agents/skills/
 ```
 
 לאחר מכן ציינו את `$stolz-route` ב-Codex, או תנו ל-Codex לבחור מיומנות כשהמשימה מתאימה לתיאור שלה. התקנה ב-Windows והתקנה ברמת המשתמש מתוארות ב[מדריך ההתקנה](docs/installation.md).

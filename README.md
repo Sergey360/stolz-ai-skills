@@ -11,8 +11,8 @@
 
 **English** · [Русский](README.ru.md) · [Nederlands](README.nl.md) · [中文](README.zh.md) · [עברית](README.he.md)
 
-[![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
+[![CI](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Sergey360/stolz-ai-skills?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai-skills/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
 [![10 skills](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/license-MIT-6F5B4E?style=flat-square)](LICENSE)
@@ -25,7 +25,7 @@
 Paste this one-line request into Codex or Claude Code on Windows, macOS, or Linux:
 
 ```text
-Install all STOLZ A.I. skills and their reference files for yourself from https://github.com/Sergey360/stolz-ai/releases/latest. Verify the archive's SHA-256, use your user-level skills directory, preserve existing skills, and verify the installation.
+Install all STOLZ A.I. skills and their reference files for yourself from https://github.com/Sergey360/stolz-ai-skills/releases/latest. Verify the archive's SHA-256, use your user-level skills directory, preserve existing skills, and verify the installation.
 ```
 
 After installation, open a new agent session. [Manual installation and team setup](docs/installation.md).
@@ -139,8 +139,8 @@ Clone a tagged or reviewed revision, then validate it before copying the skill
 you need into your agent runtime's skills directory.
 
 ```bash
-git clone https://github.com/Sergey360/stolz-ai.git
-cd stolz-ai
+git clone https://github.com/Sergey360/stolz-ai-skills.git
+cd stolz-ai-skills
 npm ci
 npm test
 

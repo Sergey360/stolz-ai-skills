@@ -11,8 +11,8 @@
 
 [English](README.md) · [Русский](README.ru.md) · [Nederlands](README.nl.md) · **中文** · [עברית](README.he.md)
 
-[![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
-[![最新版本](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
+[![CI](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml)
+[![最新版本](https://img.shields.io/github/v/release/Sergey360/stolz-ai-skills?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai-skills/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
 [![10 skills](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/license-MIT-6F5B4E?style=flat-square)](LICENSE)
@@ -25,7 +25,7 @@
 在 Windows、macOS 或 Linux 上，将这句话粘贴到 Codex 或 Claude Code：
 
 ```text
-请从 https://github.com/Sergey360/stolz-ai/releases/latest 为你自己安装所有 STOLZ A.I. 技能及其参考文件。验证归档的 SHA-256，使用用户级技能目录，保留现有技能并验证安装结果。
+请从 https://github.com/Sergey360/stolz-ai-skills/releases/latest 为你自己安装所有 STOLZ A.I. 技能及其参考文件。验证归档的 SHA-256，使用用户级技能目录，保留现有技能并验证安装结果。
 ```
 
 安装后打开新的代理会话。[手动安装与团队配置](docs/installation.md)。
@@ -89,11 +89,11 @@ C2 证据仅适用于使用 1.0.0 适配器的 Claude Code 2.1.251 和 Qwen Code
 Codex 会在 `.agents/skills` 中发现仓库技能。请在你的项目目录中运行：
 
 ```bash
-git clone https://github.com/Sergey360/stolz-ai.git ../stolz-ai
-npm --prefix ../stolz-ai ci
-npm --prefix ../stolz-ai test
+git clone https://github.com/Sergey360/stolz-ai-skills.git ../stolz-ai-skills
+npm --prefix ../stolz-ai-skills ci
+npm --prefix ../stolz-ai-skills test
 mkdir -p .agents/skills
-cp -R ../stolz-ai/skills/stolz-* .agents/skills/
+cp -R ../stolz-ai-skills/skills/stolz-* .agents/skills/
 ```
 
 之后可在 Codex 中提及 `$stolz-route`；也可以让 Codex 在任务符合描述时自动选择技能。Windows 与用户级安装方式见[安装指南](docs/installation.md)。

@@ -11,8 +11,8 @@
 
 [English](README.md) · **Русский** · [Nederlands](README.nl.md) · [中文](README.zh.md) · [עברית](README.he.md)
 
-[![CI](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai/actions/workflows/ci.yml)
-[![Последний релиз](https://img.shields.io/github/v/release/Sergey360/stolz-ai?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai/releases/latest)
+[![CI](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Sergey360/stolz-ai-skills/actions/workflows/ci.yml)
+[![Последний релиз](https://img.shields.io/github/v/release/Sergey360/stolz-ai-skills?display_name=tag&color=416B51&style=flat-square)](https://github.com/Sergey360/stolz-ai-skills/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/Node.js-%E2%89%A520-416B51?logo=nodedotjs&logoColor=white&style=flat-square)](package.json)
 [![10 навыков](https://img.shields.io/badge/focused_skills-10-BB7A2A?style=flat-square)](skills)
 [![MIT](https://img.shields.io/badge/license-MIT-6F5B4E?style=flat-square)](LICENSE)
@@ -25,7 +25,7 @@
 Вставьте одну строку в Codex или Claude Code на Windows, macOS или Linux:
 
 ```text
-Установи себе навыки STOLZ A.I. со справочниками из https://github.com/Sergey360/stolz-ai/releases/latest: проверь SHA-256 архива, используй свой пользовательский каталог навыков, сохрани существующие навыки и проверь установку.
+Установи себе навыки STOLZ A.I. со справочниками из https://github.com/Sergey360/stolz-ai-skills/releases/latest: проверь SHA-256 архива, используй свой пользовательский каталог навыков, сохрани существующие навыки и проверь установку.
 ```
 
 После установки откройте новую сессию агента. [Ручная установка и настройка для команды](docs/installation.md).
@@ -111,11 +111,11 @@ STOLZ A.I. сохраняет очищенные доказательства у
 Codex обнаруживает навыки репозитория в `.agents/skills`. Из каталога вашего проекта:
 
 ```bash
-git clone https://github.com/Sergey360/stolz-ai.git ../stolz-ai
-npm --prefix ../stolz-ai ci
-npm --prefix ../stolz-ai test
+git clone https://github.com/Sergey360/stolz-ai-skills.git ../stolz-ai-skills
+npm --prefix ../stolz-ai-skills ci
+npm --prefix ../stolz-ai-skills test
 mkdir -p .agents/skills
-cp -R ../stolz-ai/skills/stolz-* .agents/skills/
+cp -R ../stolz-ai-skills/skills/stolz-* .agents/skills/
 ```
 
 После этого упомяните `$stolz-route` в Codex или позвольте Codex выбрать навык, когда задача соответствует его описанию. Установка для Claude Code, Qwen Code, Windows и на уровне пользователя описана в [руководстве по установке](docs/installation.md).

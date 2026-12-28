@@ -56,12 +56,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sergey360/stolz-ai.git"
+    "url": "git+https://github.com/Sergey360/stolz-ai-skills.git"
   },
   "bugs": {
-    "url": "https://github.com/Sergey360/stolz-ai/issues"
+    "url": "https://github.com/Sergey360/stolz-ai-skills/issues"
   },
-  "homepage": "https://github.com/Sergey360/stolz-ai#readme",
+  "homepage": "https://github.com/Sergey360/stolz-ai-skills#readme",
   "bin": {
     "stolz-profile": "tools/profile-cli.mjs",
     "stolz-mcp": "tools/mcp-code-cli.mjs"

@@ -45,7 +45,7 @@ jobs:
           else
             mkdir -p published-release
             curl --fail --silent --show-error --location --retry 10 --retry-delay 6 --retry-all-errors \
-              "https://github.com/Sergey360/stolz-ai/releases/download/v${version}/stolz-ai-${version}.tgz" \
+              "https://github.com/Sergey360/stolz-ai-skills/releases/download/v${version}/stolz-ai-${version}.tgz" \
               --output "published-release/stolz-ai-${version}.tgz"
             (cd published-release && sha256sum --check "../.github/releases/stolz-ai-${version}.tgz.sha256")
           fi

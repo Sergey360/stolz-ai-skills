@@ -1,6 +1,6 @@
 ---
 name: stolz-anti-slop
-description: Write, edit or audit public and customer-facing prose from the first draft, including Russian pages, help, lessons and client emails. Use for «напиши текст для сайта», «убери нейрослоп» or «проверь на штампы». Skip routine chat, code and internal runbooks.
+description: Brief a copywriter, write, edit or audit reader-facing copy from the first draft, including headings, slogans, Russian pages, help, lessons and client emails. Use for «составь задание автору», «напиши текст для сайта», «убери нейрослоп» or «проверь на штампы». Skip routine chat, code and internal runbooks.
 ---
 
 # Reader-facing writing and review
@@ -20,6 +20,9 @@ and internal instructions alone unless the user specifically requests a
 language edit. Discussing this skill, checking links or publishing existing
 copy alone calls for no editorial pass.
 
+- **Brief only** — read the [author guide](references/writing.md) first.
+  Include its heading and number rules in the assignment. Stop before writing
+  or reviewing the copy.
 - **Narrow edit** — make only the named correction or literal transcription.
   Stop there. Add a style review only if explicitly requested.
 - **Audit** — for a check or a direct invocation with text and no rewrite
@@ -29,9 +32,11 @@ copy alone calls for no editorial pass.
 
 For new copy, including a single label, and for full edits, read the
 [author guide](references/writing.md) before the title or first line.
-Read it before assessing an audit too. Lead with the useful fact, condition
-or action. Use affirmative sentences in Russian.
-Keep real questions, factual negatives, quotes, quantities and uncertainty.
+Read it before assessing an audit too. Use affirmative headings and
+subheadings. Replace rhetorical questions even without a question mark.
+Drop decorative counts from headings and slogans. Keep useful quantities,
+real questions, factual negatives, quotes and uncertainty. Use affirmative
+sentences in Russian.
 
 For connected prose use **one review per draft** across all triggers and
 handoffs. With permission and host support, start one separate editor

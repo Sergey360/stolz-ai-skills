@@ -103,7 +103,7 @@ v0.13 公共归档还包含 `stolz-profile` CLI：它可以生成可审查的团
 全新消费者冒烟测试位于同一归档中，无需访问私有仓库。
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.1.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```

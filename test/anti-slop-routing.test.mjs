@@ -15,6 +15,7 @@ const skill = 'stolz-anti-slop';
 const root = `skills/${skill}/SKILL.md`;
 const author = `skills/${skill}/references/writing.md`;
 const reviewer = `skills/${skill}/references/reviewer.md`;
+const assignment = 'skills/stolz-route/references/task-brief.md';
 
 test('editorial instructions keep the author and the blind reader in separate roles', async () => {
   const [entry, writing, brief, route] = await Promise.all(
@@ -36,6 +37,34 @@ test('editorial instructions keep the author and the blind reader in separate ro
   assert.match(brief, /Withdraw first impressions/);
   for (const text of [entry, writing, brief]) {
     assert.doesNotMatch(text, /[A-Z]:[\\/]|\/Users\/|~\/(?:\.agents|\.codex)|\$anti-slop\b|\bru-(?:text|web-copy-editor)\b/i);
+  }
+});
+
+test('a brief, the author and the isolated editor each receive the heading and number criteria', async () => {
+  const [router, taskBrief, entry, writing, review] = await Promise.all(
+    ['skills/stolz-route/SKILL.md', assignment, root, author, reviewer].map((path) => readFile(path, 'utf8')),
+  );
+  assert.ok(router.includes('[writing assignment](references/task-brief.md)'));
+  const section = taskBrief.split('## Writing assignment')[1]?.split('## ')[0];
+  assert.ok(section);
+  // Only the quoted assignment travels to a writer who has no skills.
+  const handoff = section.split(/\r?\n/).filter((line) => line.startsWith('> '))
+    .map((line) => line.slice(2)).join(' ');
+  assert.match(entry, /Brief only[\s\S]*author guide[\s\S]*Stop before writing/);
+  const [first, second] = review.split('## Second reply');
+  for (const [role, instructions] of Object.entries({ handoff, writing, first })) {
+    const text = instructions.replace(/\s+/gu, ' ');
+    for (const rule of [/headings and subheadings/i, /affirmative/i, /rhetorical/i, /question mark/i,
+      /first screen/i, /product/i, /subject, action or result/i, /slogan/i, /words or digits/i,
+      /rhythm/i, /symmetry/i, /precision/i, /forms?/i, /dialogue/i]) {
+      assert.match(text, rule, `${role} lacks ${rule}`);
+    }
+  }
+  assert.match(second, /accuracy and usefulness separately/);
+  for (const instructions of [handoff, writing, second]) {
+    for (const fact of ['versions', 'deadlines', 'prices', 'limits', 'measured results']) {
+      assert.ok(instructions.replace(/\s+/gu, ' ').includes(fact), fact);
+    }
   }
 });
 
@@ -92,6 +121,8 @@ for (const [runtime, directory] of [['codex', '.agents'], ['claude-code', '.clau
     const destination = runtime === 'codex' ? join(project, directory) : skills;
     const { manifest } = await installProfile(resolution, { destination });
     assert.ok(manifest.managed_files.every(({ destination_path }) => !destination_path.includes('anti-slop')));
+    const brief = await readFile(join(skills, 'stolz-route', 'references', 'task-brief.md'), 'utf8');
+    assert.match(brief, /^## Writing assignment$/m);
     const { applied } = await applyUninstall(destination);
     assert.equal(applied, true);
     assert.equal(await readFile(join(personal, 'SKILL.md'), 'utf8'), 'personal fixture');

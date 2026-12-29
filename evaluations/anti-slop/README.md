@@ -94,3 +94,28 @@ editor guide was preloaded. Claude Code in bare mode did not resolve the
 slash command. These probes cover discovery and command expansion only.
 Live provider selection, writing quality and independent delegation on those
 clients remain unmeasured.
+
+## Follow-up trials for briefs, headings and numbers
+
+These [five exercises](cases.md#writing-assignment) were run after 0.21.0
+in fresh Windows project sessions with Codex CLI 0.179.0-alpha.5.1. The
+observer matched two replies from one editor per draft or audit. Both
+brief-only tasks ended without editor activity. Host writing instructions
+were also present. The Russian brief used additional writing guides, so
+these trials cannot isolate the effect of this package alone.
+
+- **Briefs.** The music-service assignment identified the question without
+  punctuation, kept 30 minutes and the starting price, and protected the
+  form question. With just the router installed in the test project, the
+  English assignment distinguished two shifts per week from a promise of
+  two clicks. Both delivered instructions for the writer with no page copy.
+- **First draft.** The library heading named the service and its purpose.
+  The section title named the choice of library. Both versions kept the
+  upper bound of three simultaneous reservations per card and the exact
+  question requiring an answer.
+- **Audits.** In an early podcast trial the editor defended a verified step
+  count, while the author questioned its use in a slogan. The editor guide
+  now separates factual support from reader value. In a different trial
+  with the revised guide, the editor flagged the verified icon count after
+  comparison and preserved eight members per team and 40 seasonal varieties.
+  These individual observations do not predict results for other tasks.

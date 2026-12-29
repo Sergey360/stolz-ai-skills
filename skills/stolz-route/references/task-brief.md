@@ -1,7 +1,26 @@
 # Optional task brief
 
-Use only when composing an implementation or research request. Fill the
-relevant fields; do not attach this template to every coding task.
+Use only the section that matches the requested work.
+
+## Writing assignment
+
+When briefing a writer, include the audience, intended action, verified facts
+and exact wording to preserve. Pass the relevant criteria on explicitly, even
+if the writer has no installed skills. For a brief alone, deliver the brief
+and stop.
+
+> Write affirmative headings and subheadings. Replace rhetorical questions
+> even when the question mark is missing. On a product site's first screen,
+> name the product and its purpose. Name each section's subject, action or
+> result. Keep genuine questions that invite an answer in a form or dialogue.
+> Read the whole heading or slogan without each count in turn, in words or
+> digits. If the reader loses nothing, name the point directly.
+> Avoid even true counts used only for rhythm, symmetry or apparent precision.
+> Keep meaningful versions, deadlines, prices, limits and measured results.
+
+## Implementation or research
+
+Fill only the relevant fields for an implementation or research request.
 
 > Outcome: [observable result and acceptance conditions].
 > Scope: [component and intended behavior]; preserve [specific invariants].

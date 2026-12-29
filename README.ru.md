@@ -128,7 +128,7 @@ cp -R ../stolz-ai-skills/skills/stolz-* .agents/skills/
 приватному репозиторию не нужен.
 
 ```bash
-npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.1.tgz
 npx --no-install stolz-profile lock --apply --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 npx --no-install stolz-profile verify-lock --runtime codex --lockfile /absolute/project/stolz-profile.lock.json
 ```
@@ -223,7 +223,7 @@ MCP. Локальный CLI `stolz-mcp` измеряет объём исходн
 
 ## Редактура текстов для читателей
 
-В выпуск 0.21.0 входит навык [`stolz-anti-slop`](skills/stolz-anti-slop/SKILL.md).
+В выпуск 0.21.1 входит навык [`stolz-anti-slop`](skills/stolz-anti-slop/SKILL.md).
 Он помогает составить письмо клиенту, написать справку или проверить статью.
 Правила действуют с первой фразы. При аудите агент даёт замечания и сохраняет
 исходник. Если вы попросите исправить одну опечатку, он изменит только это слово.

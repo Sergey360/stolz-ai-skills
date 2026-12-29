@@ -16,7 +16,7 @@ For writing and audits from the first draft, see
 ## Manual installation and team setup
 
 
-STOLZ A.I. v0.21.0 packages five optimization skills and five optional skills.
+STOLZ A.I. v0.21.1 packages five optimization skills and five optional skills.
 The optional skills are `stolz-guard`, `stolz-evidence`, `stolz-browser`,
 `stolz-mcp` and `stolz-anti-slop`. Installation makes the skills available
 to an agent runtime. It does not start a service,
@@ -24,7 +24,7 @@ instrument a provider, or install the private context-state and verified-reuse
 implementations used to develop the project. Those boundaries are described in
 [Architecture and exact capability matrix](architecture.md).
 
-Version 0.21.0 includes OpenSpec adoption in the managed `stolz-route`
+Version 0.21.1 includes OpenSpec adoption in the managed `stolz-route`
 skill. Keep its `references/` directory when copying it manually. Installing
 STOLZ makes the offer available. Accepting it for a named project is what
 initiates CLI installation and repository setup.
@@ -63,16 +63,16 @@ published release, download the archive and its `.sha256` file and verify
 the published checksum. Use the filename for the version you selected.
 
 ```bash
-tar -xzf stolz-ai-0.21.0.tgz
+tar -xzf stolz-ai-0.21.1.tgz
 cd package
 node -p "require('./package.json').version"
 
 # From a consumer project, using the downloaded archive rather than a registry:
-npm install --save-dev /absolute/downloads/stolz-ai-0.21.0.tgz
+npm install --save-dev /absolute/downloads/stolz-ai-0.21.1.tgz
 npx --no-install stolz-profile resolve --runtime codex
 ```
 
-The version command must print `0.21.0`. The release inventory and checksum prove
+The version command must print `0.21.1`. The release inventory and checksum prove
 the bytes that were published; they do not prove runtime compatibility or
 token savings.
 
@@ -156,7 +156,7 @@ routed references is incomplete.
 
 ## Optional editorial review
 
-Version 0.21.0 adds [`stolz-anti-slop`](../skills/stolz-anti-slop/SKILL.md).
+Version 0.21.0 introduced [`stolz-anti-slop`](../skills/stolz-anti-slop/SKILL.md).
 From the extracted package or a reviewed checkout, copy the complete
 `skills/stolz-anti-slop` directory to a **new**
 destination in the consumer project. Keep the name and both references.
@@ -167,9 +167,11 @@ destination in the consumer project. Keep the name and both references.
 | Claude Code | `.claude/skills/stolz-anti-slop/` | `CLAUDE.md` |
 | Qwen Code | `.qwen/skills/stolz-anti-slop/` | `QWEN.md` |
 
-Leave personal skills and user settings in place. The managed profile still
-owns five skills. Update or remove this additional folder separately. Start
-a fresh session and check which skill the client actually loads.
+**Upgrading from 0.21.0.** Update the managed profile to get the new
+copywriter brief in `stolz-route`. To use the updated writing and review
+rules, refresh the optional `stolz-anti-slop` folder separately, including
+both files in `references/`. Preserve local edits before replacing files.
+Leave personal skills and user settings in place. Start a fresh session.
 
 Try a normal request such as “Write a help page about library renewals.
 Members can renew each book once for 14 days. A hold prevents renewal.”
@@ -186,7 +188,8 @@ Copying the skill alone changes no instruction file.
 
 ```text
 For reader-facing prose, use the installed stolz-anti-slop skill before
-drafting, rewriting or auditing public or customer copy. Keep audit originals
+briefing a writer, drafting, rewriting or auditing public or customer copy.
+Include the heading and number rules in writing briefs. Keep audit originals
 intact. Limit narrow corrections to the requested change. Skip routine chat,
 code and internal instructions. Share one review per draft. Only an editor
 assigned by the author follows the editor brief and never delegates.
@@ -201,7 +204,7 @@ self-check disclosure. Installation grants no permission to share material.
 
 ## Optional guard installation
 
-From the extracted v0.21.0 package or a reviewed source checkout, copy
+From the extracted v0.21.1 package or a reviewed source checkout, copy
 that complete directory into the skill directory configured for your runtime.
 For a project using Codex, run from the consumer project's directory:
 
@@ -242,7 +245,7 @@ are copied with the skill. A full package also includes the optional
 [Codex waiting guide](../adapters/codex/async-wait.md). The host supplies the
 tools for waiting, scheduling, and wake delivery.
 
-## Lifecycle commands in v0.21.0
+## Lifecycle commands in v0.21.1
 
 Every managed installation writes `install-manifest.json`. Version 4 records
 the package version, selected runtime and scope (`project` or `user`), and the
@@ -319,7 +322,7 @@ A model identifier is never compatibility evidence.
   stale. It must enter `recheck_required` and receive fresh exact-tuple evidence
   before it can be certified again.
 - An unknown runtime or version may still use the five provider-neutral skills
-if its host can load them, but v0.21.0 makes no runtime-certification promise
+if its host can load them, but v0.21.1 makes no runtime-certification promise
   for that environment.
 - A missing or insufficient capability requires the normal verified route. It
   never permits a weaker outcome or skipped check.
@@ -329,7 +332,7 @@ describing any measured result.
 
 ## Optional local Codex state
 
-Version 0.21.0 retains one explicit Node API for a local Codex workspace. It is
+Version 0.21.1 retains one explicit Node API for a local Codex workspace. It is
 not installed into a skill directory, does not alter profile lifecycle files,
 and does not begin polling. Call it only where the application owns the
 workspace and can provide complete input identities and verification records.

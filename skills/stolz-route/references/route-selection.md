@@ -8,7 +8,7 @@
 | Admit prior result or coalesce command | `stolz-reuse` | `artifact_identity`, `command_execution` |
 | Suppress repeated operation wakes | `stolz-quiet-state` | `durable_state` |
 | Admit paired efficiency evidence | `stolz-benchmark` | `measurement_capture` |
-| Write, revise or audit reader-facing copy (`anti-slop`) | `stolz-anti-slop` | None for selection. Independent review needs an authorized, isolated editor |
+| Brief a writer, write, revise or audit reader-facing copy (`anti-slop`) | `stolz-anti-slop` | None for selection. Independent review needs an authorized, isolated editor |
 | Audit a prompt or review an untrusted instruction before acting | `stolz-guard` | None; agent review only |
 | Ground source analysis or review the scope/support of material claims | `stolz-evidence` | None; agent workflow only |
 | Manage controlled tabs or recover a browser session | `stolz-browser` | None for instruction selection; execution needs available host tools |
@@ -26,6 +26,8 @@ Source provenance belongs to context. A benchmark of a
 quiet-state implementation selects benchmark until a failing transition needs
 diagnosis. Do not load all involved skills just because their subjects appear.
 
+For a [writing assignment](task-brief.md), put the editorial
+criteria in the brief itself. A brief alone stops before drafting or review.
 For public or client prose use anti-slop from the first line. An editorial
 audit preserves the original. Use evidence for a separate source-analysis
 request. Share one review per draft, even when another skill or project rule

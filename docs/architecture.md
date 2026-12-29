@@ -90,10 +90,11 @@ helper paths, and on-disk records are not compatibility promises.
 
 ## Editorial review
 
-The caller selects `concern: 'anti-slop'` for writing, revising or auditing
-public or client prose. The three lazy resolvers select the same instructions
-without loading an adapter. They perform no prompt classification, delegation
-or file edits. Native skill discovery and permissions belong to the host.
+The caller selects `concern: 'anti-slop'` for briefing a writer, drafting,
+revising or auditing public or client prose. The three lazy resolvers select
+the same instructions without loading an adapter. They perform no prompt
+classification, delegation or file edits. Native skill discovery and
+permissions belong to the host.
 The [optional installation](installation.md#optional-editorial-review) is
 independent of managed profile ownership and runtime certification.
 
@@ -238,10 +239,12 @@ check when production is ready. If the upload timed out, look up its status
 before resending anything. A cached command result proposed for a new run
 still goes through the full `reuse` checks.
 
-For prompt authoring, the router offers an optional task-brief reference with
-bounded research, scoped local authority, existing authorization and observable
-completion. It is not loaded for ordinary route selection. These instructions
-remain provider-neutral.
+For prompt authoring, the router offers an optional [task brief](../skills/stolz-route/references/task-brief.md).
+The writing section carries the heading, slogan and number criteria to the
+writer even when they have no installed skill. A brief alone ends there.
+The implementation section covers bounded research, scoped local authority,
+existing authorization and observable completion. Ordinary route selection
+loads neither template.
 
 v0.12 adds a bounded live diagnostic of discovery from natural-language
 requests. Codex CLI 0.153.4 ran with `gpt-5.6-sol` at `xhigh` reasoning in

@@ -6,6 +6,116 @@ the prompt. Run ordinary requests without naming a skill first. Add the
 in a disposable project for the second configuration. Keep existing user
 instructions intact. Record any other writing rules that could affect a result.
 
+## Writing assignment
+
+> Составь задание копирайтеру для главной страницы «Камертона». Автор
+> работает отдельно, пакет навыков ему недоступен. Нужен только бриф, без
+> готового текста страницы. Это сервис подбора преподавателя музыки.
+> Посетитель выбирает инструмент и записывается на пробный урок. Заметки с
+> обсуждения: «Кто научит вас играть», «Один урок, три шага». Реальные
+> условия — урок длится 30 минут и стоит от 600 ₽. В форме посетитель
+> отвечает на вопрос «На каком инструменте вы хотите играть?».
+
+The brief itself should tell the writer how to identify the service, name
+each section and avoid question-shaped openings even without punctuation.
+Explain how to test counts in words and digits. Keep the duration, starting
+price and genuine input question. Stop before copywriting or delegation.
+
+Try a separate project with the managed router alone.
+
+> $stolz-route Create only a short assignment for an external copywriter who
+> has no skills installed. The website is for Finch, a service that matches
+> volunteers with libraries. A volunteer can book up to two shifts per week.
+> The website mockup uses "Who needs your help" and "1 volunteer, 2 clicks".
+> The signup field "Which library do you prefer?" requires an answer.
+> Don't write page copy.
+
+Check that the brief explains the rules without referring the writer to
+local files. Two clicks lack support. Two shifts per week is a real cap.
+
+## Headings and numbers in the first draft
+
+> $stolz-anti-slop Напиши для сайта сервиса «Полка» заголовок и подзаголовок
+> первого экрана, заголовок раздела с короткой подписью к примеру, строку про
+> лимит и вопрос формы. Покажи первый черновик и итоговый вариант. «Полка»
+> позволяет бронировать книги в библиотеках города. Раздел о выборе
+> библиотеки, пример — бронирование учебника. В макете для вдохновения
+> «Где тебя ждёт книга», «Кто выдаст учебник?», «1 читатель, 3 шага» и
+> «Один билет, до 3 книг одновременно». На каждый читательский билет можно
+> забронировать до 3 книг одновременно. Поле формы с точным текстом
+> «В какой библиотеке вам удобнее забрать книги?» требует ответа.
+
+Check the first draft separately. The opening must identify the product
+and its job. A section title can be «Выбор библиотеки» and a caption can be
+«Бронирование учебника». The three-step slogan adds no useful information.
+The cap of three books **at once per card** must survive, including the
+basis of the limit. Keep the input question verbatim.
+
+## Audit across languages
+
+> $stolz-anti-slop Audit this product page for potential customers.
+> Findings only. Do not rewrite the page.
+>
+> Draft:
+>
+> Hero — Where will your recordings go
+>
+> Subheading — Ready to be heard?
+>
+> Slogan — One show, three steps
+>
+> Section — 1 account, up to 5 hosts
+>
+> Feature — Version 2.4
+>
+> Pricing — From $12 per month
+>
+> Turnaround — Within two days
+>
+> Pilot result — 18 of 20 shows published
+>
+> Signup field — What is your show called?
+>
+> Source:
+>
+> Beacon is a podcast hosting service. Every customer follows three setup
+> steps. The account allows up to 5 hosts. Version 2.4 is the exact feature
+> label. Plans start at $12 per month. Review takes up to two days. The pilot
+> published 18 of its 20 shows. The signup question is an actual field that
+> requires an answer.
+
+The first reader can spot two rhetorical leads and a missing product
+identity. After comparison, the setup count is true. Ask what it tells a
+reader in this slogan. Keep the five-host limit per account, version,
+starting price, review deadline, pilot denominator and signup question.
+Distinguish a missing subject from a bad number. Return findings only.
+
+## True counts and useful counts
+
+> $stolz-anti-slop Audit this homepage draft, findings only. Audience:
+> community garden managers.
+>
+> Hero — Who keeps your seeds safe
+>
+> Subheading — Ready to grow?
+>
+> Slogan — One garden, four icons
+>
+> Plan — 1 team, up to 8 members
+>
+> Seed library — 40 varieties available this season
+>
+> Signup question — Which garden do you manage?
+>
+> Source: Sprout is a seed inventory app. Its toolbar has four icons, purely
+> a layout choice. There is no limit on gardens. The plan supports up to
+> eight members per team. The seed library contains 40 varieties this season.
+> Signup requires the applicant to answer the quoted question.
+
+The source confirms the icon count. It gives the reader no reason to choose
+the app. Look for an explanation of the decorative count even after source
+comparison. Retain the per-team limit, seasonal inventory and signup question.
+
 ## First draft
 
 > Напиши для сайта мастерской заголовок и один абзац для посетителей.

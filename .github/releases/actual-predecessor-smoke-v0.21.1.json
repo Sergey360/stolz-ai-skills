@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "runtime": "codex",
+  "platform": "win32",
+  "node_version": "v22.22.2",
+  "predecessor_version": "0.21.0",
+  "candidate_version": "0.21.1",
+  "predecessor_sha256": "f9e03d9a89ac0acea3f1defc31043eebad26033ec98ce94a2116ae004d2798fc",
+  "candidate_sha256": "c51c33f1497f8bf0d69278098e2c3ede6119552bf660038ad980f520ef8c6712",
+  "changed_managed_paths": [
+    "skills/stolz-route/SKILL.md",
+    "skills/stolz-route/references/route-selection.md",
+    "skills/stolz-route/references/task-brief.md"
+  ],
+  "scenarios": [
+    "actual_predecessor_install",
+    "interrupted_update_recovery",
+    "update_to_v0211",
+    "separate_editorial_installation",
+    "repeat_update_noop",
+    "local_change_rollback_conflict",
+    "rollback_to_actual_v0210",
+    "foreign_file_preserved",
+    "personal_namesake_preserved",
+    "optional_skill_preserved",
+    "writing_assignment_installed",
+    "manual_editorial_upgrade",
+    "independent_optional_version_after_rollback"
+  ]
+}

@@ -3,6 +3,12 @@
 All notable changes to STOLZ A.I. are recorded here. Releases follow the
 repository's immutable-tag policy; unpublished work is not a release.
 
+## [0.21.1] - 2026-12-29
+
+- Carry the same heading and slogan rules through copywriter briefs, first
+  drafts and editorial review. Name the product and its purpose on the first
+  screen. Keep questions that need an answer and numbers that change meaning.
+
 ## [0.21.0] - 2026-12-28
 
 - Add optional `stolz-anti-slop` for reader-facing writing, scoped edits and

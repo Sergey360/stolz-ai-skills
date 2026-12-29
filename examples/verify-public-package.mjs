@@ -30,7 +30,7 @@ async function cli(args, expectedExitCode = 0) {
 
 async function main() {
   const pkg = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.21.0');
+  assert.equal(pkg.version, '0.21.1');
   for (const path of [
     'docs/architecture.md',
     'docs/benchmarking.md',
@@ -56,6 +56,7 @@ async function main() {
       const [reference] = plan.references;
       const guide = await readFile(join(root, '.qwen', reference), 'utf8');
       assert.match(guide, editorialRole === 'author' ? /^# Author guide/ : /^# Independent editor/);
+      assert.match(guide, /words\s+or\s+digits/i);
     }
 
     const guardDestination = join(root, '.agents', 'skills', 'stolz-guard');
@@ -96,7 +97,7 @@ async function main() {
 
     const installed = await cli(['install', '--runtime', 'qwen-code', '--destination', destination, '--scope', 'project']);
     assert.equal(installed.format_version, '1.0');
-    assert.equal(installed.install.manifest.package.version, '0.21.0');
+    assert.equal(installed.install.manifest.package.version, '0.21.1');
     assert.ok(installed.install.manifest.managed_files.every((file) => !file.destination_path.includes(editorial)));
     for (const path of ['SKILL.md', 'references/handoff-and-continuation.md']) {
       assert.deepEqual(
@@ -109,6 +110,8 @@ async function main() {
     const continuation = await readFile(join(destination, 'stolz-quiet-state', 'references', 'handoff-and-continuation.md'), 'utf8');
     assert.match(router, /same revision, inputs and environment/);
     assert.match(router, /stolz-anti-slop/);
+    const taskBrief = await readFile(join(destination, 'stolz-route', 'references', 'task-brief.md'), 'utf8');
+    assert.match(taskBrief, /^## Writing assignment$/m);
     assert.match(continuation, /without polling again/);
 
     const unknownEnvironment = await cli(['doctor', '--runtime', 'qwen-code', '--destination', destination]);
@@ -174,7 +177,7 @@ async function main() {
     const updated = await cli(['update', '--apply', '--runtime', 'qwen-code', '--destination', destination]);
     assert.equal(updated.applied, true);
     assert.equal(updated.plan.current_package.version, '0.15.0');
-    assert.equal(updated.plan.target_package.version, '0.21.0');
+    assert.equal(updated.plan.target_package.version, '0.21.1');
     assert.match(await readFile(join(destination, updatedRoutePath), 'utf8'), /stolz-guard/);
 
     const installedSkill = join(destination, 'stolz-context', 'SKILL.md');
@@ -203,6 +206,7 @@ async function main() {
         'separate_browser_installation',
         'separate_mcp_installation',
         'separate_editorial_installation',
+        'editorial_brief_and_heading_rules',
         'mcp_bridge_null_and_projection',
         'explicit_evidence_project_rule_roundtrip',
         'clean_install',

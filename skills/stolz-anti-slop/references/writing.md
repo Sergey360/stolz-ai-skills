@@ -3,6 +3,32 @@
 Identify the reader, genre and decision. Use the supplied facts and glossary.
 An example demonstrates a technique. It supplies no facts about this job.
 
+## Headings and slogans
+
+When briefing a writer, include the following decisions in the assignment
+alongside the audience, purpose, source facts and protected wording. Apply
+them from the first draft and during edits and audits.
+
+- Use affirmative headings and subheadings. Read for the question even
+  without a question mark. Replace a rhetorical lead-in with the answer.
+  Keep genuine questions in dialogue or forms where someone should answer.
+- On the first screen of a product site, name the product and what it does.
+  For each section, name its subject, action or result. A short noun phrase
+  can do this. Use a caption for a specific example.
+- Read the whole heading or slogan with and without each count, in words
+  or digits. If readers lose nothing, state the point directly. Even a true
+  count can serve only rhythm, symmetry or an impression of precision.
+  Preserve meaningful versions, deadlines, prices, limits and measured
+  results with their qualifiers. A decorative count and a real limit may
+  share a line. Judge them separately.
+
+| Draft and context | Decision |
+| --- | --- |
+| «Где взять велосипед» opens a booking service called «Спица». | «Спица — сервис бронирования велосипедов». |
+| «Какой велосипед взять?» introduces a list of bike types. | «Выбор велосипеда». Caption a city bike example «Городской велосипед». |
+| «Одна поездка, три шага» adds a beat to a booking page. | «Бронирование велосипеда». |
+| «Одна бронь, до 3 велосипедов» includes a real limit. | «До 3 велосипедов на бронь». |
+
 ## From the first line
 
 For a new label or a single line, apply these writing rules and stop before
